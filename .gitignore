@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+logs/
+*.log
+.DS_Store
+coverage/
+.tsbuildinfo
+
+# Build artifacts
+*.tar.gz
+*.skill
+PUSH_TO_GITHUB.md
+{mcp-server,skills/
