@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HubSpot MCP Platform — Technical Documentation</title>
+<style>
+  @page { margin: 0.75in; size: letter; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #1a1a2e; line-height: 1.6; margin: 0; padding: 40px; max-width: 900px; margin: 0 auto; }
+
+  /* Cover Page */
+  .cover { page-break-after: always; text-align: center; padding-top: 120px; min-height: 90vh; }
+  .cover h1 { font-size: 42px; color: #ff7a59; margin-bottom: 8px; letter-spacing: -1px; }
+  .cover .subtitle { font-size: 20px; color: #516f90; margin-bottom: 40px; }
+  .cover .meta { font-size: 14px; color: #7c98b6; margin-top: 60px; }
+  .cover .badge { display: inline-block; background: #ff7a59; color: white; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: 600; margin: 4px; }
+  .cover .badge.blue { background: #0091ae; }
+  .cover .badge.green { background: #00a4bd; }
+  .cover .version { font-size: 16px; color: #33475b; margin-top: 20px; font-weight: 600; }
+
+  /* TOC */
+  .toc { page-break-after: always; }
+  .toc h2 { color: #ff7a59; border-bottom: 3px solid #ff7a59; padding-bottom: 8px; }
+  .toc ul { list-style: none; padding: 0; }
+  .toc li { padding: 6px 0; border-bottom: 1px dotted #cbd6e2; }
+  .toc li a { text-decoration: none; color: #33475b; }
+  .toc li a:hover { color: #ff7a59; }
+  .toc .section-num { color: #ff7a59; font-weight: 700; margin-right: 8px; }
+
+  /* Headings */
+  h1 { color: #ff7a59; font-size: 28px; border-bottom: 3px solid #ff7a59; padding-bottom: 8px; margin-top: 40px; }
+  h2 { color: #33475b; font-size: 22px; margin-top: 30px; border-bottom: 2px solid #eaf0f6; padding-bottom: 6px; }
+  h3 { color: #516f90; font-size: 17px; margin-top: 24px; }
+
+  /* Code */
+  code { background: #f5f8fa; padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; color: #e8006f; }
+  pre { background: #2d3748; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 16px 0; }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+  th { background: #33475b; color: white; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 8px 12px; border-bottom: 1px solid #eaf0f6; }
+  tr:nth-child(even) { background: #f5f8fa; }
+
+  /* Diagrams */
+  .diagram { background: #f5f8fa; border: 1px solid #cbd6e2; border-radius: 8px; padding: 20px; margin: 16px 0; overflow-x: auto; }
+  .diagram pre { background: #f5f8fa; color: #33475b; margin: 0; }
+
+  /* Info boxes */
+  .info-box { background: #e8f4f8; border-left: 4px solid #0091ae; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; }
+  .warn-box { background: #fff3cd; border-left: 4px solid #f5c26b; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; }
+  .info-box strong, .warn-box strong { display: block; margin-bottom: 4px; }
+
+  /* Skill cards */
+  .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .skill-card { border: 1px solid #cbd6e2; border-radius: 8px; padding: 12px 16px; background: white; }
+  .skill-card .name { font-weight: 700; color: #33475b; font-size: 14px; }
+  .skill-card .desc { font-size: 12.5px; color: #516f90; margin-top: 4px; }
+  .skill-card .tags { margin-top: 6px; }
+  .skill-card .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+  .tag-approval { background: #fde8e8; color: #c4183c; }
+  .tag-readonly { background: #e8f8f0; color: #00756a; }
+  .tag-high { background: #fde8e8; color: #c4183c; }
+  .tag-medium { background: #fff3cd; color: #b86e00; }
+  .tag-low { background: #e8f8f0; color: #00756a; }
+
+  /* Hub headers */
+  .hub-header { display: flex; align-items: center; gap: 10px; margin-top: 24px; margin-bottom: 8px; }
+  .hub-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+  .hub-crm { background: #ff7a59; }
+  .hub-sales { background: #00a4bd; }
+  .hub-marketing { background: #8e44ad; }
+  .hub-service { background: #f5c26b; }
+  .hub-cms { background: #516f90; }
+  .hub-operations { background: #00bda5; }
+  .hub-strategy { background: #e8006f; }
+
+  /* Page breaks */
+  .page-break { page-break-before: always; }
+
+  /* Footer */
+  .footer { margin-top: 60px; padding-top: 20px; border-top: 2px solid #eaf0f6; text-align: center; color: #7c98b6; font-size: 12px; }
+
+  /* Print */
+  @media print {
+    body { padding: 0; }
+    pre { white-space: pre-wrap; word-wrap: break-word; }
+    .skill-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <h1>HubSpot MCP Platform</h1>
+  <div class="subtitle">Technical Documentation &amp; Architecture Guide</div>
+  <div class="version">v1.0.0 &mdash; 35 Production-Grade Skills</div>
+  <div style="margin-top: 30px;">
+    <span class="badge">CRM</span>
+    <span class="badge blue">Sales</span>
+    <span class="badge" style="background:#8e44ad">Marketing</span>
+    <span class="badge green">Service</span>
+    <span class="badge" style="background:#516f90">CMS</span>
+    <span class="badge" style="background:#00bda5">Operations</span>
+    <span class="badge" style="background:#e8006f">Strategy</span>
+  </div>
+  <div class="meta">
+    <p>Enterprise MCP server exposing HubSpot as AI agent tools</p>
+    <p>RBAC &bull; Audit Logging &bull; Human-in-the-Loop &bull; Slack Integration</p>
+    <p style="margin-top: 30px;">Generated: March 20, 2026</p>
+    <p>Repository: github.com/mehtadave/hubspot-mcp-platform</p>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#arch"><span class="section-num">1</span> Architecture Overview</a></li>
+    <li><a href="#execution"><span class="section-num">2</span> Execution Flow</a></li>
+    <li><a href="#base-skill"><span class="section-num">3</span> BaseSkill Abstract Class</a></li>
+    <li><a href="#skills"><span class="section-num">4</span> Skill Inventory (35 Skills)</a></li>
+    <li><a href="#registry"><span class="section-num">5</span> Skill Registry &amp; Discovery</a></li>
+    <li><a href="#security"><span class="section-num">6</span> Security Model</a></li>
+    <li><a href="#rbac"><span class="section-num">7</span> RBAC (Role-Based Access Control)</a></li>
+    <li><a href="#audit"><span class="section-num">8</span> Audit Logging</a></li>
+    <li><a href="#hitl"><span class="section-num">9</span> Human-in-the-Loop Approval System</a></li>
+    <li><a href="#slack"><span class="section-num">10</span> Slack Integration</a></li>
+    <li><a href="#auth"><span class="section-num">11</span> HubSpot Authentication</a></li>
+    <li><a href="#transport"><span class="section-num">12</span> Transport Modes</a></li>
+    <li><a href="#config"><span class="section-num">13</span> Configuration Reference</a></li>
+    <li><a href="#dev"><span class="section-num">14</span> Adding New Skills</a></li>
+    <li><a href="#structure"><span class="section-num">15</span> Project Structure</a></li>
+    <li><a href="#testing"><span class="section-num">16</span> Testing</a></li>
+    <li><a href="#deploy"><span class="section-num">17</span> Deployment</a></li>
+    <li><a href="#env"><span class="section-num">18</span> Environment Variables</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 1. ARCHITECTURE ==================== -->
+<h1 id="arch">1. Architecture Overview</h1>
+
+<p>The HubSpot MCP Platform is an enterprise-grade <strong>Model Context Protocol (MCP)</strong> server that exposes HubSpot's capabilities as structured tools for AI agents. It follows a layered architecture with security at every boundary.</p>
+
+<div class="diagram">
+<pre><code>┌─────────────────────┐
+│     AI Agents       │   Claude Desktop, VS Code Copilot,
+│  (Claude, GPT, etc) │   Custom Agents, Slack Bot
+└──────────┬──────────┘
+           │ MCP Protocol (stdio / SSE)
+           │
+┌──────────▼──────────────────────────────────────────┐
+│              MCP Server (index.ts)                   │
+│                                                      │
+│  ┌──────────────────────────────────────────────┐   │
+│  │       ListTools / CallTool Handlers           │   │
+│  │    (exposes skills as MCP-compliant tools)    │   │
+│  └──────────────────┬───────────────────────────┘   │
+│                     │                                │
+│  ┌──────────────────▼───────────────────────────┐   │
+│  │          SkillRegistry                        │   │
+│  │  (discovery, validation, orchestration)       │   │
+│  └──────────────────┬───────────────────────────┘   │
+│                     │                                │
+│  ┌──────────────────┴───────────────────────────┐   │
+│  │         Security &amp; Middleware Layer           │   │
+│  │                                               │   │
+│  │  ▸ RBAC (viewer / operator / admin)          │   │
+│  │  ▸ Input Validation (Zod schemas)            │   │
+│  │  ▸ Approval Policies (human-in-the-loop)     │   │
+│  │  ▸ Rate Limiting (token bucket via p-queue)  │   │
+│  │  ▸ Audit Logging (hash-chained JSONL)        │   │
+│  │  ▸ PII Masking (emails, phones, SSNs, etc.)  │   │
+│  │  ▸ Encryption (AES-256-GCM at rest)          │   │
+│  └──────────────────────────────────────────────┘   │
+└──────────────────────┬──────────────────────────────┘
+                       │
+           ┌───────────┴───────────┐
+           │                       │
+           ▼                       ▼
+    ┌─────────────┐        ┌──────────────┐
+    │ HubSpot API │        │ Slack API    │
+    │ (OAuth 2.0) │        │ (Bot/Socket) │
+    └─────────────┘        └──────────────┘</code></pre>
+</div>
+
+<h2>Core Design Principles</h2>
+<ul>
+  <li><strong>Security-first</strong> &mdash; RBAC, audit logging, PII masking, and human oversight are not optional add-ons; they are baked into the execution pipeline.</li>
+  <li><strong>Fail-safe</strong> &mdash; Every destructive or high-risk operation requires explicit approval. All actions are logged with tamper-resistant hash chains.</li>
+  <li><strong>Production-grade skills</strong> &mdash; Each skill includes dryRun mode, pre-flight validation, best-practice enforcement, enriched error context, impact analysis, and rollback information.</li>
+  <li><strong>Extensible</strong> &mdash; New skills are auto-discovered. Drop a file in the right hub folder, export it, and restart.</li>
+</ul>
+
+<!-- ==================== 2. EXECUTION FLOW ==================== -->
+<h1 id="execution" class="page-break">2. Execution Flow</h1>
+
+<p>Every tool call goes through a multi-stage pipeline before reaching the HubSpot API:</p>
+
+<div class="diagram">
+<pre><code>MCP CallTool Request
+  │  { name: "create_contact", arguments: {...} }
+  │
+  ▼
+┌─────────────────────────────────┐
+│ 1. SKILL LOOKUP                 │  Registry finds skill by name
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 2. RBAC CHECK                   │  User role → permission matrix
+│    viewer: read-only            │  Denied? → return 403 error
+│    operator: read + write       │
+│    admin: full access           │
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 3. INPUT VALIDATION             │  Zod schema parsing
+│    + HubSpot property check     │  Invalid? → return validation error
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 4. APPROVAL POLICY CHECK        │  6 default policies checked
+│    destructive? high-risk?      │  Requires approval? → queue action
+│    content publishing?          │  Return pending action ID
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 5. SKILL EXECUTION              │  Pre-flight validation
+│    └─ dryRun check              │  Best-practice warnings
+│    └─ HubSpot API calls         │  Rate-limited via p-queue
+│    └─ Error enrichment          │  Impact analysis
+│    └─ Rollback info             │  Timing + request count
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 6. AUDIT LOG                    │  Hash-chained entry
+│    PII masked, user tracked     │  Append-only JSONL
+└─────────────┬───────────────────┘
+              ▼
+┌─────────────────────────────────┐
+│ 7. RETURN RESULT                │  { success, data, metadata }
+│    or { pendingApproval, id }   │  Execution time + API call count
+└─────────────────────────────────┘</code></pre>
+</div>
+
+<!-- ==================== 3. BASESKILL ==================== -->
+<h1 id="base-skill" class="page-break">3. BaseSkill Abstract Class</h1>
+
+<p>All 35 skills extend <code>BaseSkill&lt;TInput, TOutput&gt;</code>. This abstract class enforces a consistent contract across every skill.</p>
+
+<h2>Class Definition</h2>
+<pre><code>abstract class BaseSkill&lt;TInput = unknown, TOutput = unknown&gt; {
+  // ─── Required Properties ───
+  abstract readonly meta: SkillMetadata;
+  abstract readonly inputSchema: ZodSchema&lt;TInput&gt;;
+  abstract readonly outputSchema: ZodSchema&lt;TOutput&gt;;
+
+  // ─── Required Method ───
+  abstract execute(input: TInput, context: SkillContext): Promise&lt;SkillResult&lt;TOutput&gt;&gt;;
+
+  // ─── Computed Properties ───
+  get name(): string;              // meta.name
+  get description(): string;       // meta.description
+  get requiresApproval(): boolean; // meta.requiresApproval
+
+  // ─── Helper Methods ───
+  protected success(data: TOutput, startTime: number, requestCount: number): SkillResult&lt;TOutput&gt;;
+  protected fail(code: string, message: string, retryable: boolean, startTime: number, requestCount: number): SkillResult&lt;TOutput&gt;;
+}</code></pre>
+
+<h2>SkillMetadata Interface</h2>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+  <tr><td><code>name</code></td><td>string</td><td>Tool name in snake_case (e.g., <code>create_contact</code>)</td></tr>
+  <tr><td><code>description</code></td><td>string</td><td>One-line purpose shown to AI agents</td></tr>
+  <tr><td><code>hub</code></td><td>enum</td><td><code>'crm' | 'marketing' | 'sales' | 'service' | 'cms' | 'operations' | 'strategy'</code></td></tr>
+  <tr><td><code>requiredScopes</code></td><td>string[]</td><td>HubSpot OAuth scopes needed</td></tr>
+  <tr><td><code>requiresApproval</code></td><td>boolean</td><td>Triggers human-in-the-loop approval</td></tr>
+  <tr><td><code>destructive</code></td><td>boolean</td><td>Marks delete/critical operations</td></tr>
+  <tr><td><code>riskLevel</code></td><td>enum</td><td><code>'low' | 'medium' | 'high'</code></td></tr>
+</table>
+
+<h2>SkillContext (Injected at Runtime)</h2>
+<table>
+  <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+  <tr><td><code>hubspotClient</code></td><td>Client</td><td>Authenticated HubSpot API client with auto-refresh</td></tr>
+  <tr><td><code>auditLogger</code></td><td>AuditLogger</td><td>Hash-chained audit log writer</td></tr>
+  <tr><td><code>user</code></td><td>string</td><td>Requesting user identity (from MCP context or Slack)</td></tr>
+  <tr><td><code>rateLimiter</code></td><td>PQueue</td><td>Token-bucket rate limiter for HubSpot API calls</td></tr>
+</table>
+
+<h2>SkillResult Structure</h2>
+<pre><code>interface SkillResult&lt;T&gt; {
+  success: boolean;
+  data?: T;                        // Typed output on success
+  error?: {
+    code: string;                  // Machine-readable error code
+    message: string;               // Human-readable description
+    retryable: boolean;            // Can the caller retry?
+  };
+  metadata: {
+    executionTimeMs: number;       // Wall-clock execution time
+    hubspotRequestCount: number;   // API calls made (for quota tracking)
+  };
+}</code></pre>
+
+<h2>Production-Grade Skill Patterns</h2>
+<p>Every production skill in this platform implements these patterns:</p>
+<table>
+  <tr><th>Pattern</th><th>Description</th></tr>
+  <tr><td><strong>dryRun Mode</strong></td><td>When <code>dryRun: true</code>, returns full validation, previews, and impact analysis without making any write API calls</td></tr>
+  <tr><td><strong>Pre-flight Validation</strong></td><td>Checks data prerequisites, API scopes, platform limits, and data quality before attempting operations</td></tr>
+  <tr><td><strong>Best-Practice Enforcement</strong></td><td>Warns about anti-patterns (e.g., spam triggers, naming conventions, missing fields, oversized payloads)</td></tr>
+  <tr><td><strong>Enriched API Errors</strong></td><td>Maps HubSpot HTTP status codes (401, 403, 429, etc.) to actionable messages with causes and fixes</td></tr>
+  <tr><td><strong>Impact Analysis</strong></td><td>Estimates blast radius (records affected, API calls needed, processing time)</td></tr>
+  <tr><td><strong>Rollback Information</strong></td><td>Provides DELETE endpoints, resource IDs, and cleanup instructions for reverting changes</td></tr>
+</table>
+
+<!-- ==================== 4. SKILL INVENTORY ==================== -->
+<h1 id="skills" class="page-break">4. Skill Inventory (35 Skills)</h1>
+
+<!-- CRM -->
+<div class="hub-header">
+  <div class="hub-icon hub-crm">CRM</div>
+  <h2 style="margin:0; border:0; padding:0;">CRM Hub &mdash; 7 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_contact</div>
+    <div class="desc">Create a new contact with property validation, duplicate detection, and lifecycle stage assignment</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">update_contact</div>
+    <div class="desc">Update contact properties with type validation and change tracking</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">search_contacts</div>
+    <div class="desc">Full-text and filtered search across contacts with pagination</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_company</div>
+    <div class="desc">Create company records with domain-based deduplication</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_deal</div>
+    <div class="desc">Create deals with pipeline/stage validation and amount formatting</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">associate_objects</div>
+    <div class="desc">Link CRM objects (contact↔company, deal↔contact, etc.) with type-safe associations</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">custom_fields_objects</div>
+    <div class="desc">Create custom properties and objects with reserved name protection, type matrix validation, naming conventions, and portal limit checks (~891 lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-medium">medium risk</span></div>
+  </div>
+</div>
+
+<!-- Sales -->
+<div class="hub-header">
+  <div class="hub-icon hub-sales">SAL</div>
+  <h2 style="margin:0; border:0; padding:0;">Sales Hub &mdash; 5 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_pipeline</div>
+    <div class="desc">Create sales pipelines with stage definitions and probability mapping</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">move_deal_stage</div>
+    <div class="desc">Move deals between pipeline stages with validation</div>
+    <div class="tags"><span class="tag tag-medium">medium risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">get_forecast</div>
+    <div class="desc">Pipeline forecast analysis with weighted projections</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_sequence</div>
+    <div class="desc">Build multi-step sales sequences with email and task steps</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">cold_email_cadence</div>
+    <div class="desc">Create cold email campaigns with spam scoring (35+ trigger words), CAN-SPAM/GDPR compliance, deliverability analysis, personalization token validation, and A/B testing (~825 lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-high">high risk</span></div>
+  </div>
+</div>
+
+<!-- Marketing -->
+<div class="hub-header">
+  <div class="hub-icon hub-marketing">MKT</div>
+  <h2 style="margin:0; border:0; padding:0;">Marketing Hub &mdash; 6 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_email_campaign</div>
+    <div class="desc">Full email campaign creation with audience targeting</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-high">high risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">enroll_in_workflow</div>
+    <div class="desc">Enroll contacts into existing workflows</div>
+    <div class="tags"><span class="tag tag-medium">medium risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_form</div>
+    <div class="desc">Build lead capture forms with field configuration</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">get_campaign_analytics</div>
+    <div class="desc">Campaign performance metrics and benchmarks</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">email_template_creator</div>
+    <div class="desc">Professional email templates with CAN-SPAM compliance, Outlook VML fallbacks, accessibility checks, responsive design validation, and brand consistency (~1000 lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-medium">medium risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">intent_website_visitors</div>
+    <div class="desc">Analyze visitor behavior with 12 weighted intent signals, exponential recency decay, behavioral scoring, Hot/Warm/Cool/Cold segmentation, and CRM cross-referencing (~1050 lines)</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span> <span class="tag tag-low">low risk</span></div>
+  </div>
+</div>
+
+<!-- Service -->
+<div class="hub-header">
+  <div class="hub-icon hub-service">SVC</div>
+  <h2 style="margin:0; border:0; padding:0;">Service Hub &mdash; 4 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_ticket</div>
+    <div class="desc">Create support tickets with priority and pipeline assignment</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">update_ticket</div>
+    <div class="desc">Update ticket properties, status, and assignments</div>
+    <div class="tags"><span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">search_knowledge_base</div>
+    <div class="desc">Search knowledge base articles with relevance scoring</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_chatflow</div>
+    <div class="desc">Build chatbot conversation flows with branching logic</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+</div>
+
+<!-- CMS -->
+<div class="hub-header">
+  <div class="hub-icon hub-cms">CMS</div>
+  <h2 style="margin:0; border:0; padding:0;">CMS Hub &mdash; 5 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_page</div>
+    <div class="desc">Create website pages with SEO metadata</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div name="name">update_page</div>
+    <div class="desc">Update page content, meta tags, and layout</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">deploy_theme</div>
+    <div class="desc">Deploy CMS themes with asset management</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_blog_post</div>
+    <div class="desc">Author blog posts with categories and SEO</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">custom_page_layout</div>
+    <div class="desc">Build custom HubL page layouts with 12-column grid, 20+ module types, WCAG 2.1 accessibility, SEO scoring, responsive breakpoints, and Core Web Vitals optimization (~930 lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-medium">medium risk</span></div>
+  </div>
+</div>
+
+<!-- Operations -->
+<div class="hub-header">
+  <div class="hub-icon hub-operations">OPS</div>
+  <h2 style="margin:0; border:0; padding:0;">Operations Hub &mdash; 7 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">create_webhook</div>
+    <div class="desc">Subscribe to HubSpot webhook events</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">sync_data</div>
+    <div class="desc">Batch upsert records (100 max per call)</div>
+    <div class="tags"><span class="tag tag-medium">medium risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">create_automation</div>
+    <div class="desc">Build HubSpot automation rules</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">manage_data_quality</div>
+    <div class="desc">Data quality assessment and recommendations</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">workflow_builder</div>
+    <div class="desc">Complex automation with triggers, conditions, branching, operator compatibility maps, portal limits, action-object validation, and branch depth analysis (~822 lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-high">high risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">dedup_data_quality</div>
+    <div class="desc">Multi-strategy duplicate detection (exact, normalized, Soundex, domain, phone), confidence scoring, merge recommendations, disposable email detection, data pattern analysis (~1484 lines)</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span> <span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">report_dashboard_builder</div>
+    <div class="desc">Custom reports and dashboards with cross-object joins, aggregation validation, visualization-data compatibility, layout optimization, and field mapping (~800+ lines)</div>
+    <div class="tags"><span class="tag tag-approval">requires approval</span> <span class="tag tag-medium">medium risk</span></div>
+  </div>
+</div>
+
+<!-- Strategy -->
+<div class="hub-header">
+  <div class="hub-icon hub-strategy">STR</div>
+  <h2 style="margin:0; border:0; padding:0;">Strategy Hub &mdash; 3 Skills</h2>
+</div>
+
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name">gtm_strategy</div>
+    <div class="desc">Data-driven Go-To-Market strategy from CRM analysis: revenue trends, channel performance scoring, market segmentation, pipeline velocity, competitive intelligence, and GTM motion recommendations (~1861 lines)</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span> <span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">icp_finder</div>
+    <div class="desc">Ideal Customer Profile discovery with statistical rigor (IQR outlier exclusion, confidence intervals), TAM/SAM/SOM estimation, negative ICP detection, pipeline scoring, and expansion analysis (~1063 lines)</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span> <span class="tag tag-low">low risk</span></div>
+  </div>
+  <div class="skill-card">
+    <div class="name">portal_health_audit</div>
+    <div class="desc">Comprehensive 9-dimension portal audit: CRM health, data quality, sales performance, marketing health, automation efficiency, integrations, security/compliance, scoring/lifecycle, content/CMS. Weighted health score, remediation roadmap (~2872 lines)</div>
+    <div class="tags"><span class="tag tag-readonly">read-only</span> <span class="tag tag-low">low risk</span></div>
+  </div>
+</div>
+
+<!-- ==================== 5. REGISTRY ==================== -->
+<h1 id="registry" class="page-break">5. Skill Registry &amp; Discovery</h1>
+
+<p>The <code>SkillRegistry</code> class (<code>mcp-server/registry.ts</code>) is the orchestration layer between MCP protocol and skill execution.</p>
+
+<h2>Auto-Discovery</h2>
+<p>On startup, the registry scans 7 hub directories for barrel exports:</p>
+<pre><code>const hubs = ['crm', 'marketing', 'sales', 'service', 'cms', 'operations', 'strategy'];
+
+for (const hub of hubs) {
+  const module = await import(`../skills/${hub}/index.js`);
+  // Each named export is a BaseSkill instance
+  for (const [key, skill] of Object.entries(module)) {
+    this.skills.set(skill.name, skill);
+  }
+}</code></pre>
+
+<h2>Tool Listing</h2>
+<p>Skills are converted to MCP <code>ToolDefinition</code> objects using <code>zod-to-json-schema</code>:</p>
+<pre><code>listTools(): ToolDefinition[] {
+  return Array.from(this.skills.values()).map(skill => ({
+    name: skill.name,
+    description: skill.description,
+    inputSchema: zodToJsonSchema(skill.inputSchema),
+  }));
+}</code></pre>
+
+<h2>Execution Pipeline</h2>
+<pre><code>async executeTool(name, args, context): Promise&lt;ToolResult&gt; {
+  const skill = this.skills.get(name);
+
+  // 1. RBAC permission check
+  rbac.checkPermission(context.role, skill.meta);
+
+  // 2. Input validation
+  const input = validateInput(skill.inputSchema, args);
+
+  // 3. Approval policy check
+  if (policyEngine.requiresApproval(skill, input)) {
+    return approvalQueue.submit(skill, input, context);
+  }
+
+  // 4. Execute with rate limiting
+  const result = await skill.execute(input, {
+    hubspotClient, auditLogger, user: context.user, rateLimiter
+  });
+
+  // 5. Audit log (PII masked)
+  auditLogger.log({ user, action: name, input, result });
+
+  // 6. Return result
+  return formatResult(result);
+}</code></pre>
+
+<!-- ==================== 6. SECURITY ==================== -->
+<h1 id="security" class="page-break">6. Security Model</h1>
+
+<p>The platform follows SOC 2-aligned security principles across seven layers:</p>
+
+<table>
+  <tr><th>Layer</th><th>Component</th><th>Description</th></tr>
+  <tr><td><strong>Authentication</strong></td><td>OAuth 2.0</td><td>Client credentials with auto-refresh, tokens encrypted at rest (AES-256-GCM)</td></tr>
+  <tr><td><strong>Authorization</strong></td><td>RBAC</td><td>Three-tier role system (viewer/operator/admin) with permission matrix</td></tr>
+  <tr><td><strong>Approval</strong></td><td>Human-in-the-Loop</td><td>6 approval policies, 5-minute timeout, CLI &amp; Slack approval interfaces</td></tr>
+  <tr><td><strong>Validation</strong></td><td>Zod + HubSpot</td><td>Schema validation on every input, property/association type checking</td></tr>
+  <tr><td><strong>Rate Limiting</strong></td><td>Token Bucket</td><td>Per-second limit (default 10/s), exponential backoff on 429 errors</td></tr>
+  <tr><td><strong>Audit</strong></td><td>Hash-Chained Log</td><td>Tamper-resistant JSONL, append-only, SHA-256 chained entries</td></tr>
+  <tr><td><strong>Privacy</strong></td><td>PII Masking</td><td>Automatic masking of emails, phones, SSNs, credit cards, IPs in all logs</td></tr>
+</table>
+
+<h2>Encryption at Rest</h2>
+<pre><code>// security/encryption.ts
+Algorithm: AES-256-GCM
+Format:   iv:authTag:ciphertext (all hex-encoded)
+Key:      ENCRYPTION_KEY env var (64-char hex = 32 bytes)
+Usage:    OAuth tokens, secrets stored on disk</code></pre>
+
+<h2>Secrets Management</h2>
+<p>The <code>SecretsManager</code> class supports a layered fallback strategy:</p>
+<pre><code>HashiCorp Vault → AWS Secrets Manager → Environment Variables → Error</code></pre>
+
+<!-- ==================== 7. RBAC ==================== -->
+<h1 id="rbac" class="page-break">7. RBAC (Role-Based Access Control)</h1>
+
+<h2>Permission Matrix</h2>
+<table>
+  <tr><th>Permission</th><th>Viewer</th><th>Operator</th><th>Admin</th></tr>
+  <tr><td>READ_CONTACTS</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>READ_COMPANIES</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>READ_DEALS</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>READ_TICKETS</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>READ_CONTENT</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>READ_ANALYTICS</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>WRITE_CONTACTS</td><td></td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>WRITE_COMPANIES</td><td></td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>WRITE_DEALS</td><td></td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>WRITE_TICKETS</td><td></td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>ENROLL_WORKFLOWS</td><td></td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>DELETE_OBJECTS</td><td></td><td></td><td>&#10003;</td></tr>
+  <tr><td>SEND_EMAILS</td><td></td><td></td><td>&#10003;</td></tr>
+  <tr><td>PUBLISH_CONTENT</td><td></td><td></td><td>&#10003;</td></tr>
+  <tr><td>MODIFY_WORKFLOWS</td><td></td><td></td><td>&#10003;</td></tr>
+  <tr><td>MANAGE_WEBHOOKS</td><td></td><td></td><td>&#10003;</td></tr>
+</table>
+
+<h2>Permission Resolution</h2>
+<p>When a tool is called, the RBAC system maps skill metadata to required permissions:</p>
+<pre><code>Skill metadata (hub, riskLevel, destructive, scopes)
+  → Required permissions set
+  → Compared against user role's permission set
+  → All required permissions must be present
+  → Denied? → Return 403 with missing permission details</code></pre>
+
+<!-- ==================== 8. AUDIT ==================== -->
+<h1 id="audit" class="page-break">8. Audit Logging</h1>
+
+<h2>Log Entry Structure</h2>
+<pre><code>{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "timestamp": "2026-03-20T14:30:00.000Z",
+  "user": "dave@company.com",
+  "action": "create_contact",
+  "target": "skill:create_contact",
+  "input": { "email": "[EMAIL]", "firstname": "Jane" },  // PII masked
+  "result": "success",
+  "hash": "a1b2c3d4...",          // SHA-256
+  "previousHash": "e5f6a7b8..."   // Chain link
+}</code></pre>
+
+<h2>Hash Chain Integrity</h2>
+<p>Each entry's hash is computed over: <code>id|timestamp|user|action|target|result|previousHash</code></p>
+<p>This creates a tamper-evident chain &mdash; modifying any entry breaks all subsequent hashes.</p>
+
+<h2>PII Masking Patterns</h2>
+<table>
+  <tr><th>Data Type</th><th>Pattern</th><th>Replacement</th></tr>
+  <tr><td>Email</td><td><code>[\w.+-]+@[\w.-]+\.\w+</code></td><td><code>[EMAIL]</code></td></tr>
+  <tr><td>Phone</td><td><code>\d{3}[-.]?\d{3}[-.]?\d{4}</code></td><td><code>[PHONE]</code></td></tr>
+  <tr><td>SSN</td><td><code>\d{3}-\d{2}-\d{4}</code></td><td><code>[SSN]</code></td></tr>
+  <tr><td>Credit Card</td><td><code>\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}</code></td><td><code>[CARD]</code></td></tr>
+  <tr><td>IP Address</td><td><code>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}</code></td><td><code>[IP]</code></td></tr>
+</table>
+
+<!-- ==================== 9. HITL ==================== -->
+<h1 id="hitl" class="page-break">9. Human-in-the-Loop Approval System</h1>
+
+<h2>Approval Policies</h2>
+<p>Six default policies trigger the approval workflow:</p>
+<table>
+  <tr><th>Policy</th><th>Trigger Condition</th></tr>
+  <tr><td><code>destructive-actions</code></td><td>Skill has <code>destructive: true</code></td></tr>
+  <tr><td><code>high-risk</code></td><td>Skill has <code>riskLevel === 'high'</code></td></tr>
+  <tr><td><code>requires-approval-flag</code></td><td>Skill has <code>requiresApproval: true</code></td></tr>
+  <tr><td><code>content-publishing</code></td><td>CMS hub + non-low risk</td></tr>
+  <tr><td><code>workflow-modification</code></td><td>Automation/workflow/chatflow skills</td></tr>
+  <tr><td><code>email-sending</code></td><td>Email campaign and send operations</td></tr>
+</table>
+
+<h2>Pending Action Lifecycle</h2>
+<div class="diagram">
+<pre><code>  SUBMITTED
+     │
+     ├──→ APPROVED ──→ Execute skill ──→ Return result
+     │
+     ├──→ REJECTED ──→ Return rejection reason
+     │
+     ├──→ OVERRIDDEN ──→ Execute (requires 10+ char justification)
+     │
+     └──→ EXPIRED (auto, after 5 min default)</code></pre>
+</div>
+
+<h2>Approval Interfaces</h2>
+<table>
+  <tr><th>Interface</th><th>How It Works</th></tr>
+  <tr><td><strong>CLI Approver</strong></td><td>Polls queue every 5s, displays action details, prompts [A]pprove / [R]eject / [S]kip. Run via <code>npm run approve</code></td></tr>
+  <tr><td><strong>Slack Approver</strong></td><td>Posts rich card to approval channel with Approve/Reject buttons, risk badge, and masked input preview</td></tr>
+  <tr><td><strong>Override</strong></td><td>Admin-only forced execution with mandatory justification (10+ characters). Logged as <code>override_granted</code></td></tr>
+</table>
+
+<!-- ==================== 10. SLACK ==================== -->
+<h1 id="slack" class="page-break">10. Slack Integration</h1>
+
+<h2>Slash Commands</h2>
+<table>
+  <tr><th>Command</th><th>Example</th><th>Description</th></tr>
+  <tr><td><code>/hubspot</code></td><td><code>/hubspot create_contact {"email":"jane@acme.com"}</code></td><td>Execute any skill with JSON arguments</td></tr>
+  <tr><td><code>/hubspot-list</code></td><td><code>/hubspot-list</code></td><td>List all available skills</td></tr>
+  <tr><td><code>/hubspot-pending</code></td><td><code>/hubspot-pending</code></td><td>Show pending approval actions</td></tr>
+</table>
+
+<h2>User Role Mapping</h2>
+<p>Slack users are mapped to RBAC roles via the <code>SLACK_ROLE_MAP</code> environment variable:</p>
+<pre><code>SLACK_ROLE_MAP=U123ABC:admin,U456DEF:operator,U789GHI:viewer</code></pre>
+<p>Unmapped users receive the <code>RBAC_DEFAULT_ROLE</code> (defaults to <code>viewer</code>).</p>
+
+<h2>Approval Flow in Slack</h2>
+<div class="diagram">
+<pre><code>User runs: /hubspot workflow_builder {...}
+     │
+     ▼
+┌────────────────────────────────────────────────┐
+│ Approval card posted to #hubspot-approvals     │
+│                                                │
+│  Skill: workflow_builder                       │
+│  Risk: HIGH                                    │
+│  Requested by: @dave                           │
+│  Input: { name: "...", triggers: [...] }       │
+│                                                │
+│  [✓ Approve]  [✗ Reject]                       │
+└────────────────────────────────────────────────┘
+     │
+     ▼ (reviewer clicks Approve)
+     │
+┌────────────────────────────────────────────────┐
+│ Skill executed immediately                     │
+│ Result posted in thread                        │
+│ Audit entry logged                             │
+└────────────────────────────────────────────────┘</code></pre>
+</div>
+
+<!-- ==================== 11. AUTH ==================== -->
+<h1 id="auth" class="page-break">11. HubSpot Authentication</h1>
+
+<h2>OAuth 2.0 Flow</h2>
+<pre><code>// mcp-server/auth.ts — HubSpotAuth class
+
+1. getAuthorizationUrl(scopes)  → Build consent URL
+2. handleCallback(code)         → Exchange code for tokens
+3. refreshToken()               → Auto-refresh before expiry (3 retries)
+4. getAccessToken()             → Get valid token, refresh if needed
+5. getClient()                  → Return authenticated HubSpot Client
+6. verify()                     → Test connectivity</code></pre>
+
+<h2>Token Management</h2>
+<ul>
+  <li>Proactively refreshes 60 seconds before expiry</li>
+  <li>Exponential backoff on refresh failure (1s, 2s, 4s, 8s)</li>
+  <li>Tokens encrypted at rest via AES-256-GCM</li>
+  <li>No hardcoded credentials in source code</li>
+</ul>
+
+<div class="info-box">
+  <strong>Quick Start Authentication</strong>
+  For development, set these three environment variables:
+  <code>HUBSPOT_CLIENT_ID</code>, <code>HUBSPOT_CLIENT_SECRET</code>, <code>HUBSPOT_REFRESH_TOKEN</code>
+</div>
+
+<!-- ==================== 12. TRANSPORT ==================== -->
+<h1 id="transport">12. Transport Modes</h1>
+
+<table>
+  <tr><th>Mode</th><th>Use Case</th><th>Configuration</th></tr>
+  <tr><td><strong>stdio</strong> (default)</td><td>IDE integration (Claude Desktop, VS Code)</td><td><code>MCP_TRANSPORT=stdio</code></td></tr>
+  <tr><td><strong>SSE</strong></td><td>Web clients, remote agents</td><td><code>MCP_TRANSPORT=sse</code></td></tr>
+</table>
+
+<h3>SSE Endpoints</h3>
+<table>
+  <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+  <tr><td><code>/sse</code></td><td>GET</td><td>Establish Server-Sent Events connection</td></tr>
+  <tr><td><code>/messages</code></td><td>POST</td><td>Send MCP messages from client</td></tr>
+  <tr><td><code>/health</code></td><td>GET</td><td>Liveness check</td></tr>
+</table>
+
+<!-- ==================== 13. CONFIG ==================== -->
+<h1 id="config" class="page-break">13. Configuration Reference</h1>
+
+<table>
+  <tr><th>Category</th><th>Variable</th><th>Default</th><th>Description</th></tr>
+  <tr><td rowspan="3">Server</td><td><code>MCP_SERVER_PORT</code></td><td>3000</td><td>SSE server port</td></tr>
+  <tr><td><code>MCP_TRANSPORT</code></td><td>stdio</td><td>Transport mode (stdio/sse)</td></tr>
+  <tr><td><code>MCP_LOG_LEVEL</code></td><td>info</td><td>Winston log level</td></tr>
+  <tr><td rowspan="4">HubSpot</td><td><code>HUBSPOT_CLIENT_ID</code></td><td>&mdash;</td><td>OAuth client ID</td></tr>
+  <tr><td><code>HUBSPOT_CLIENT_SECRET</code></td><td>&mdash;</td><td>OAuth client secret</td></tr>
+  <tr><td><code>HUBSPOT_REFRESH_TOKEN</code></td><td>&mdash;</td><td>OAuth refresh token</td></tr>
+  <tr><td><code>HUBSPOT_PORTAL_ID</code></td><td>&mdash;</td><td>Portal ID</td></tr>
+  <tr><td rowspan="3">Security</td><td><code>ENCRYPTION_KEY</code></td><td>&mdash;</td><td>64-char hex key for AES-256-GCM</td></tr>
+  <tr><td><code>RBAC_ENABLED</code></td><td>true</td><td>Enable role-based access</td></tr>
+  <tr><td><code>RBAC_DEFAULT_ROLE</code></td><td>viewer</td><td>Default role for unmapped users</td></tr>
+  <tr><td rowspan="2">Audit</td><td><code>AUDIT_LOG_PATH</code></td><td>./logs/audit.jsonl</td><td>Audit log file path</td></tr>
+  <tr><td><code>AUDIT_HASH_CHAIN</code></td><td>true</td><td>Enable tamper-resistant chaining</td></tr>
+  <tr><td rowspan="3">Approval</td><td><code>HITL_ENABLED</code></td><td>true</td><td>Enable approval system</td></tr>
+  <tr><td><code>HITL_TIMEOUT_SECONDS</code></td><td>300</td><td>Auto-expire pending actions</td></tr>
+  <tr><td><code>HITL_ESCALATION_EMAIL</code></td><td>&mdash;</td><td>Escalation email address</td></tr>
+  <tr><td rowspan="2">Rate Limit</td><td><code>RATE_LIMIT_PER_SECOND</code></td><td>10</td><td>Max API calls per second</td></tr>
+  <tr><td><code>RATE_LIMIT_DAILY_MAX</code></td><td>250000</td><td>Daily API call cap</td></tr>
+  <tr><td rowspan="6">Slack</td><td><code>SLACK_ENABLED</code></td><td>false</td><td>Enable Slack integration</td></tr>
+  <tr><td><code>SLACK_BOT_TOKEN</code></td><td>&mdash;</td><td>Bot OAuth token</td></tr>
+  <tr><td><code>SLACK_SIGNING_SECRET</code></td><td>&mdash;</td><td>Request signing secret</td></tr>
+  <tr><td><code>SLACK_APP_TOKEN</code></td><td>&mdash;</td><td>App-level token (socket mode)</td></tr>
+  <tr><td><code>SLACK_APPROVAL_CHANNEL</code></td><td>&mdash;</td><td>Channel for approval requests</td></tr>
+  <tr><td><code>SLACK_ROLE_MAP</code></td><td>&mdash;</td><td>User:role mappings (e.g., U123:admin)</td></tr>
+</table>
+
+<!-- ==================== 14. DEV ==================== -->
+<h1 id="dev" class="page-break">14. Adding New Skills</h1>
+
+<h3>Step 1: Create the skill file</h3>
+<pre><code>// skills/crm/my_new_skill.ts
+import { z } from 'zod';
+import { BaseSkill } from '../base-skill.js';
+import type { SkillMetadata, SkillResult, SkillContext } from '../base-skill.js';
+
+const InputSchema = z.object({
+  contactId: z.string().describe('HubSpot contact ID'),
+  dryRun: z.boolean().optional().default(false),
+});
+
+const OutputSchema = z.object({
+  result: z.string(),
+  rollback: z.object({ endpoint: z.string() }).optional(),
+});
+
+type In = z.infer&lt;typeof InputSchema&gt;;
+type Out = z.infer&lt;typeof OutputSchema&gt;;
+
+class MyNewSkill extends BaseSkill&lt;In, Out&gt; {
+  readonly meta: SkillMetadata = {
+    name: 'my_new_skill',
+    description: 'Does something useful with contacts',
+    hub: 'crm',
+    requiredScopes: ['crm.objects.contacts.read'],
+    requiresApproval: false,
+    destructive: false,
+    riskLevel: 'low',
+  };
+
+  readonly inputSchema = InputSchema;
+  readonly outputSchema = OutputSchema;
+
+  async execute(input: In, ctx: SkillContext): Promise&lt;SkillResult&lt;Out&gt;&gt; {
+    const start = Date.now();
+    try {
+      if (input.dryRun) {
+        return this.success({ result: 'dry run complete' }, start, 0);
+      }
+      const data = await ctx.rateLimiter.add(() =&gt;
+        ctx.hubspotClient.crm.contacts.basicApi.getById(input.contactId)
+      );
+      return this.success({ result: `Found: ${data.properties.email}` }, start, 1);
+    } catch (err) {
+      return this.fail('FETCH_ERROR', String(err), true, start, 0);
+    }
+  }
+}
+
+export default new MyNewSkill();</code></pre>
+
+<h3>Step 2: Export from hub barrel</h3>
+<pre><code>// skills/crm/index.ts
+export { default as myNewSkill } from './my_new_skill.js';</code></pre>
+
+<h3>Step 3: Restart server</h3>
+<p>The registry auto-discovers the new skill on startup. No registration code needed.</p>
+
+<!-- ==================== 15. STRUCTURE ==================== -->
+<h1 id="structure" class="page-break">15. Project Structure</h1>
+
+<pre><code>hubspot-mcp-platform/
+├── mcp-server/                    # MCP server core
+│   ├── index.ts                   # Entry point — stdio/SSE server
+│   ├── registry.ts                # Skill discovery &amp; execution pipeline
+│   ├── auth.ts                    # OAuth 2.0 client with auto-refresh
+│   ├── middleware.ts              # Rate limiting, retry, validation
+│   ├── transport.ts               # stdio &amp; SSE transport adapters
+│   └── types.ts                   # MCP protocol types
+│
+├── skills/                        # 35 skills across 7 hubs
+│   ├── base-skill.ts              # Abstract base class
+│   ├── skill-types.ts             # Shared Zod schemas
+│   ├── validation.ts              # HubSpot property validator
+│   ├── crm/                       # 7 CRM skills
+│   │   ├── index.ts
+│   │   ├── create_contact.ts
+│   │   ├── update_contact.ts
+│   │   ├── search_contacts.ts
+│   │   ├── create_company.ts
+│   │   ├── create_deal.ts
+│   │   ├── associate_objects.ts
+│   │   └── custom_fields_objects.ts
+│   ├── marketing/                 # 6 marketing skills
+│   ├── sales/                     # 5 sales skills
+│   ├── service/                   # 4 service skills
+│   ├── cms/                       # 5 CMS skills
+│   ├── operations/                # 7 operations skills
+│   └── strategy/                  # 3 strategy skills
+│
+├── security/
+│   ├── rbac.ts                    # Role-based access control
+│   ├── pii-masker.ts              # PII pattern masking
+│   ├── encryption.ts              # AES-256-GCM encryption
+│   └── secrets.ts                 # Vault/env secrets manager
+│
+├── audit/
+│   ├── logger.ts                  # Hash-chained audit logger
+│   └── types.ts                   # AuditEntry interface
+│
+├── human-in-loop/
+│   ├── approval-queue.ts          # Pending action queue
+│   ├── policies.ts                # Approval policy engine
+│   ├── override.ts                # Admin override manager
+│   └── cli-approver.ts            # Terminal approval UI
+│
+├── integrations/slack/
+│   ├── app.ts                     # Slack Bolt app init
+│   ├── commands.ts                # /hubspot, /hubspot-list
+│   ├── approval-handler.ts        # Button action handlers
+│   ├── auth-middleware.ts         # Slack → RBAC mapping
+│   ├── messages.ts                # Message event handlers
+│   ├── formatters.ts              # Block kit formatting
+│   └── types.ts                   # SlackDependencies
+│
+├── configs/
+│   ├── default.ts                 # Base configuration
+│   ├── development.ts             # Dev overrides
+│   ├── staging.ts                 # Staging overrides
+│   └── production.ts              # Prod overrides
+│
+├── tests/                         # Vitest + MSW test suite
+├── docs/                          # Documentation
+├── examples/                      # Usage examples
+├── .env.example                   # Environment template
+├── package.json
+├── tsconfig.json
+├── Dockerfile
+├── docker-compose.yml
+└── README.md</code></pre>
+
+<!-- ==================== 16. TESTING ==================== -->
+<h1 id="testing" class="page-break">16. Testing</h1>
+
+<h2>Framework</h2>
+<ul>
+  <li><strong>Runner:</strong> Vitest (fast, TypeScript-native)</li>
+  <li><strong>API Mocking:</strong> MSW (Mock Service Worker) for HubSpot API responses</li>
+  <li><strong>Structure:</strong> Unit tests per skill, integration tests for security and approval flows</li>
+</ul>
+
+<h2>Running Tests</h2>
+<pre><code>npm test              # Run all tests
+npm run test:watch    # Watch mode
+npm run lint          # ESLint</code></pre>
+
+<h2>Test Organization</h2>
+<pre><code>tests/
+├── setup.ts           # Test utilities, mock factories
+├── unit/
+│   ├── crm/           # CRM skill tests
+│   ├── marketing/     # Marketing skill tests
+│   ├── sales/         # Sales skill tests
+│   ├── service/       # Service skill tests
+│   ├── cms/           # CMS skill tests
+│   └── operations/    # Operations skill tests
+├── security/          # RBAC, auth, encryption tests
+├── approval/          # Approval queue &amp; policy tests
+└── slack/             # Slack integration tests</code></pre>
+
+<!-- ==================== 17. DEPLOY ==================== -->
+<h1 id="deploy">17. Deployment</h1>
+
+<h2>Claude Desktop Integration</h2>
+<p>Add to <code>claude_desktop_config.json</code>:</p>
+<pre><code>{
+  "mcpServers": {
+    "hubspot": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server/index.ts"],
+      "cwd": "/path/to/hubspot-mcp-platform",
+      "env": {
+        "HUBSPOT_CLIENT_ID": "your-client-id",
+        "HUBSPOT_CLIENT_SECRET": "your-client-secret",
+        "HUBSPOT_REFRESH_TOKEN": "your-refresh-token"
+      }
+    }
+  }
+}</code></pre>
+
+<h2>Docker</h2>
+<pre><code># Build
+docker build -t hubspot-mcp .
+
+# Run
+docker-compose up -d</code></pre>
+
+<h2>NPM Scripts</h2>
+<table>
+  <tr><th>Script</th><th>Command</th><th>Description</th></tr>
+  <tr><td><code>npm run build</code></td><td>tsc</td><td>Compile TypeScript</td></tr>
+  <tr><td><code>npm run start</code></td><td>node dist/mcp-server/index.js</td><td>Run compiled server</td></tr>
+  <tr><td><code>npm run dev</code></td><td>tsx watch mcp-server/index.ts</td><td>Development with hot reload</td></tr>
+  <tr><td><code>npm run approve</code></td><td>tsx human-in-loop/cli-approver.ts</td><td>Interactive approval CLI</td></tr>
+  <tr><td><code>npm run setup</code></td><td>tsx scripts/setup.ts</td><td>Initial configuration wizard</td></tr>
+</table>
+
+<!-- ==================== 18. ENV ==================== -->
+<h1 id="env" class="page-break">18. Environment Variables</h1>
+
+<div class="warn-box">
+  <strong>Security Note</strong>
+  Never commit <code>.env</code> files to git. Use <code>.env.example</code> as a template. For production, use a secrets manager (HashiCorp Vault or AWS Secrets Manager).
+</div>
+
+<h3>Generate Encryption Key</h3>
+<pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
+
+<h3>Minimal .env for Development</h3>
+<pre><code># Required
+HUBSPOT_CLIENT_ID=your-client-id
+HUBSPOT_CLIENT_SECRET=your-client-secret
+HUBSPOT_REFRESH_TOKEN=your-refresh-token
+
+# Recommended
+ENCRYPTION_KEY=&lt;64-char-hex-string&gt;
+RBAC_ENABLED=true
+RBAC_DEFAULT_ROLE=viewer
+HITL_ENABLED=true
+
+# Optional: Slack
+SLACK_ENABLED=false
+SLACK_BOT_TOKEN=xoxb-...
+SLACK_SIGNING_SECRET=...
+SLACK_APP_TOKEN=xapp-...
+SLACK_SOCKET_MODE=true
+SLACK_APPROVAL_CHANNEL=C0123456789
+SLACK_ROLE_MAP=U123:admin,U456:operator</code></pre>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer" style="page-break-before: always; padding-top: 200px;">
+  <h2 style="color: #ff7a59; border: 0;">HubSpot MCP Platform</h2>
+  <p style="font-size: 16px; color: #33475b;">github.com/mehtadave/hubspot-mcp-platform</p>
+  <p>35 Production-Grade Skills &bull; 7 Hubs &bull; Enterprise Security</p>
+  <p style="margin-top: 40px;">MIT License &bull; Generated March 20, 2026</p>
+</div>
+
+</body>
+</html>

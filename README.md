@@ -1,40 +1,135 @@
 # HubSpot MCP Platform
 
-Enterprise-grade MCP server that exposes HubSpot capabilities as structured tools for AI agents.
+Enterprise-grade MCP server that exposes **35 production-ready HubSpot skills** as AI agent tools. Built for teams that want to automate HubSpot with AI — safely.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.0-green.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Overview
+## What Is This?
 
-This platform enables AI agents (Claude, VS Code Copilot, custom systems) to interact with HubSpot through the Model Context Protocol. It provides **35 production-ready skills** across seven HubSpot Hubs (including a Strategy hub), with enterprise security, human-in-the-loop approvals, and full audit logging.
+This is a **custom MCP server** that connects AI agents (like Claude, VS Code Copilot, or any MCP-compatible tool) to **your HubSpot portal**. It is not made by HubSpot — it uses HubSpot's official API client (`@hubspot/api-client`) under the hood, but all the skill logic, validation, security, and best-practice enforcement is built here.
 
 ```
-AI Agent ──► MCP Server ──► Skills ──► HubSpot API
-                │                         │
-                ├── RBAC ─────────────────┘
-                ├── Audit Logging
-                ├── Rate Limiting
-                └── Approval Queue ──► Slack / CLI
+┌──────────────────┐
+│    AI Agent       │  Claude Desktop, VS Code, Slack, custom agents
+│  (MCP Client)     │
+└────────┬─────────┘
+         │  MCP Protocol (stdio or SSE)
+         │
+┌────────▼──────────────────────────────────────┐
+│        THIS PROJECT                            │
+│  ┌──────────────────────────────────────────┐ │
+│  │  MCP Server  →  35 Skills  →  Security   │ │
+│  │  (registry)     (your logic)  (RBAC,     │ │
+│  │                               audit,     │ │
+│  │                               approval)  │ │
+│  └──────────────────────────────────────────┘ │
+└────────┬──────────────────────────────────────┘
+         │  Uses @hubspot/api-client (official SDK)
+         │
+┌────────▼─────────┐
+│   HubSpot API     │  Reads/writes YOUR HubSpot portal data
+│  (HubSpot's       │  using YOUR API credentials
+│   servers)         │
+└──────────────────┘
 ```
+
+**You provide the credentials, this project provides the brains.** Each skill includes dryRun mode, pre-flight validation, compliance checks, best-practice enforcement, and rollback information — like having a senior HubSpot admin reviewing every action before it happens.
+
+## How It Works for Users
+
+1. **You have a HubSpot account** (Free, Starter, Pro, or Enterprise)
+2. **You create a Private App** in your HubSpot portal to get API credentials
+3. **You clone this repo** and configure it with your credentials
+4. **You connect it to your AI agent** (Claude Desktop, VS Code, etc.)
+5. **The AI agent can now use all 35 skills** against your HubSpot data
+
+Your data never leaves your control — the server runs on your machine and calls HubSpot's API directly with your credentials.
 
 ## Quick Start
 
+### Prerequisites
+
+- **Node.js 18+** (recommended: 20 LTS)
+- **A HubSpot account** (any tier — some skills require Pro/Enterprise features)
+- **An AI agent that supports MCP** (Claude Desktop, VS Code with Copilot, etc.)
+
+### Step 1: Clone and Install
+
 ```bash
-# 1. Clone and install
-git clone https://github.com/your-org/hubspot-mcp-platform.git
+git clone https://github.com/mehtadave/hubspot-mcp-platform.git
 cd hubspot-mcp-platform
-npm run setup
+npm install
+```
 
-# 2. Configure credentials
-#    Edit .env with your HubSpot OAuth credentials
+### Step 2: Create a HubSpot Private App
 
-# 3. Start the server
-npm run dev
+1. Go to your HubSpot portal → **Settings** → **Integrations** → **Private Apps**
+2. Click **Create a private app**
+3. Give it a name (e.g., "MCP Platform")
+4. Under **Scopes**, enable the scopes you need:
+   - **CRM**: `crm.objects.contacts.read`, `crm.objects.contacts.write`, `crm.objects.companies.read`, `crm.objects.companies.write`, `crm.objects.deals.read`, `crm.objects.deals.write`
+   - **Marketing**: `content`, `forms`, `automation`
+   - **Sales**: `sales-email-read`, `e-commerce`
+   - **CMS**: `cms.pages.landing_pages.read`, `cms.pages.landing_pages.write`
+   - (Add more scopes as needed for the skills you want to use)
+5. Click **Create app** → copy the **Access Token**
 
-# 4. (Optional) Start the approval CLI
-npm run approve
+### Step 3: Configure Credentials
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your credentials:
+
+```bash
+HUBSPOT_CLIENT_ID=your-private-app-client-id
+HUBSPOT_CLIENT_SECRET=your-private-app-client-secret
+HUBSPOT_REFRESH_TOKEN=your-access-token
+HUBSPOT_PORTAL_ID=your-portal-id
+
+# Generate an encryption key:
+# node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+ENCRYPTION_KEY=your-64-char-hex-key
+```
+
+### Step 4: Connect to Claude Desktop
+
+Add to your `claude_desktop_config.json` (find it via Claude Desktop → Settings → Developer):
+
+```json
+{
+  "mcpServers": {
+    "hubspot": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server/index.ts"],
+      "cwd": "/path/to/hubspot-mcp-platform",
+      "env": {
+        "HUBSPOT_CLIENT_ID": "your-client-id",
+        "HUBSPOT_CLIENT_SECRET": "your-client-secret",
+        "HUBSPOT_REFRESH_TOKEN": "your-access-token"
+      }
+    }
+  }
+}
+```
+
+### Step 5: Start Using
+
+Restart Claude Desktop. You can now ask Claude things like:
+- *"Create a contact for jane@acme.com"*
+- *"Run a portal health audit"*
+- *"Build a cold email cadence for our Q2 outreach"*
+- *"Find our ideal customer profile from closed-won deals"*
+- *"Check for duplicate contacts and data quality issues"*
+
+### Alternative: Run Standalone
+
+```bash
+npm run dev        # Start MCP server (stdio mode)
+npm run approve    # Start CLI approval interface (separate terminal)
 ```
 
 ## Available Skills
@@ -198,6 +293,23 @@ hubspot-mcp-platform/
 └── examples/            # Working usage examples
 ```
 
+## Frequently Asked Questions
+
+**Is this an official HubSpot product?**
+No. This is a community-built open-source project. It uses HubSpot's official API client library (`@hubspot/api-client`) to interact with HubSpot's API, but the MCP server, all 35 skills, and the security layer are independently built.
+
+**Does my data go through a third party?**
+No. The server runs on your machine. It connects directly to HubSpot's API using your credentials. No data passes through any intermediary.
+
+**What HubSpot plan do I need?**
+Most CRM, Sales, and read-only skills work with **Free** or **Starter** plans. Skills that use workflows, sequences, custom objects, or advanced CMS features require **Pro** or **Enterprise**. Each skill checks your portal tier and tells you if a feature isn't available.
+
+**Can I add my own skills?**
+Yes. Create a file in `skills/<hub>/`, extend `BaseSkill`, export from the barrel file, and restart. The registry auto-discovers it. See the [technical docs](docs/HubSpot_MCP_Platform_Technical_Documentation.pdf) for a full guide.
+
+**What does "requires approval" mean?**
+Skills that create, modify, or delete data in your portal are gated by the human-in-the-loop system. The AI proposes the action, but a human must approve it before it executes. This can be done via CLI or Slack.
+
 ## License
 
-MIT
+MIT — Use it however you want. See [LICENSE](LICENSE) for details.
