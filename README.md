@@ -6,6 +6,8 @@ Enterprise-grade MCP server that exposes **35 production-ready HubSpot skills** 
 [![MCP](https://img.shields.io/badge/MCP-1.0-green.svg)](https://modelcontextprotocol.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+> **New here? Not technical?** Start with the [**Getting Started Guide**](GETTING_STARTED.md) — it walks you through everything step by step, no coding experience needed.
+
 ## What Is This?
 
 This is a **custom MCP server** that connects AI agents (like Claude, VS Code Copilot, or any MCP-compatible tool) to **your HubSpot portal**. It is not made by HubSpot — it uses HubSpot's official API client (`@hubspot/api-client`) under the hood, but all the skill logic, validation, security, and best-practice enforcement is built here.

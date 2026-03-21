@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "lint": "eslint . --ext .ts",
     "setup": "bash scripts/setup.sh",
+    "easy-setup": "bash scripts/easy-setup.sh",
     "approve": "tsx human-in-loop/cli-approver.ts"
   },
   "dependencies": {
