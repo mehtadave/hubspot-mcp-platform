@@ -35,7 +35,7 @@ export class SkillRegistry {
 
   /** Discover and register all skills from Hub barrel exports. */
   async discoverSkills(): Promise<void> {
-    const hubs = ['crm', 'marketing', 'sales', 'service', 'cms', 'operations'];
+    const hubs = ['crm', 'marketing', 'sales', 'service', 'cms', 'operations', 'strategy'];
 
     for (const hub of hubs) {
       try {

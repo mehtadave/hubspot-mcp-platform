@@ -8,7 +8,7 @@ Enterprise-grade MCP server that exposes HubSpot capabilities as structured tool
 
 ## Overview
 
-This platform enables AI agents (Claude, VS Code Copilot, custom systems) to interact with HubSpot through the Model Context Protocol. It provides **24 production-ready skills** across all six HubSpot Hubs, with enterprise security, human-in-the-loop approvals, and full audit logging.
+This platform enables AI agents (Claude, VS Code Copilot, custom systems) to interact with HubSpot through the Model Context Protocol. It provides **35 production-ready skills** across seven HubSpot Hubs (including a Strategy hub), with enterprise security, human-in-the-loop approvals, and full audit logging.
 
 ```
 AI Agent ──► MCP Server ──► Skills ──► HubSpot API
@@ -48,6 +48,7 @@ npm run approve
 | `create_company` | Create a new company | No |
 | `create_deal` | Create a new deal | No |
 | `associate_objects` | Link two CRM objects | No |
+| `custom_fields_objects` | Create custom properties, objects, and property groups | **Yes** |
 
 ### Marketing Hub
 | Skill | Description | Approval |
@@ -56,6 +57,8 @@ npm run approve
 | `enroll_in_workflow` | Enroll contact in workflow | **Yes** |
 | `create_form` | Create a marketing form | No |
 | `get_campaign_analytics` | Get campaign stats | No |
+| `intent_website_visitors` | Analyze visitor behavior and detect high-intent prospects | No |
+| `email_template_creator` | Create professional email templates with personalization | **Yes** |
 
 ### Sales Hub
 | Skill | Description | Approval |
@@ -64,6 +67,7 @@ npm run approve
 | `move_deal_stage` | Move deal to new stage | No |
 | `get_forecast` | Get pipeline forecast | No |
 | `create_sequence` | Create a sales sequence | **Yes** |
+| `cold_email_cadence` | Build multi-step cold email cadences with A/B tests and tasks | **Yes** |
 
 ### Service Hub
 | Skill | Description | Approval |
@@ -80,6 +84,7 @@ npm run approve
 | `update_page` | Update page content | **Yes** |
 | `deploy_theme` | Deploy a CMS theme | **Yes** |
 | `create_blog_post` | Create a blog post | **Yes** |
+| `custom_page_layout` | Build custom page layouts with sections, modules, and styling | **Yes** |
 
 ### Operations Hub
 | Skill | Description | Approval |
@@ -88,6 +93,16 @@ npm run approve
 | `sync_data` | Batch upsert CRM records | No |
 | `create_automation` | Create automation rule | **Yes** |
 | `manage_data_quality` | Run data quality checks | No |
+| `workflow_builder` | Build complete automation workflows with triggers and branching | **Yes** |
+| `dedup_data_quality` | Duplicate detection and bad data identifier (read-only, no deletes) | No |
+| `report_dashboard_builder` | Create custom reports and dashboards with any fields and charts | **Yes** |
+
+### Strategy Hub
+| Skill | Description | Approval |
+|-------|-------------|----------|
+| `gtm_strategy` | Generate Go-To-Market strategy from CRM data and target market | No |
+| `icp_finder` | Discover Ideal Customer Profile and calculate TAM/SAM/SOM | No |
+| `portal_health_audit` | Full portal audit — org structure, sales performance, pipeline health, inbound leads, data quality, funnel drop-offs, owner workload, and fix-it recommendations | No |
 
 ## Slack Integration
 
@@ -171,7 +186,8 @@ hubspot-mcp-platform/
 │   ├── sales/
 │   ├── service/
 │   ├── cms/
-│   └── operations/
+│   ├── operations/
+│   └── strategy/
 ├── security/            # RBAC, encryption, PII masking, secrets
 ├── integrations/slack/  # Slack bot (commands, approvals, formatters)
 ├── human-in-loop/       # Approval queue, CLI, policies, override

@@ -8,7 +8,7 @@ import type PQueue from 'p-queue';
 export interface SkillMetadata {
   name: string;
   description: string;
-  hub: 'crm' | 'marketing' | 'sales' | 'service' | 'cms' | 'operations';
+  hub: 'crm' | 'marketing' | 'sales' | 'service' | 'cms' | 'operations' | 'strategy';
   requiredScopes: string[];
   requiresApproval: boolean;
   destructive: boolean;
